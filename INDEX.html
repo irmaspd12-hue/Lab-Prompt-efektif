@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LABORATORIUM PROMPT - Bahasa Indonesia Kelas XI Fase F</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        brandOrange: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        /* Custom Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .tab-active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brandBlue-600 to-brandBlue-800 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-flask text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-sm sm:text-base text-brandBlue-900 leading-tight">LABORATORIUM PROMPT</h1>
+                        <p class="text-[10px] sm:text-xs text-slate-500 font-medium">SMA Negeri 29 Maluku Tengah</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="navigateTo('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                        <i class="fa-solid fa-house mr-1.5"></i>Beranda
+                    </button>
+                    <button onclick="navigateTo('materi')" id="nav-materi" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                        <i class="fa-solid fa-book-open mr-1.5"></i>Materi
+                    </button>
+                    <button onclick="navigateTo('perbandingan')" id="nav-perbandingan" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                        <i class="fa-solid fa-scale-balanced mr-1.5"></i>Perbandingan
+                    </button>
+                    <button onclick="navigateTo('praktik')" id="nav-praktik" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                        <i class="fa-solid fa-pen-to-square mr-1.5"></i>Praktik
+                    </button>
+                    <button onclick="navigateTo('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                        <i class="fa-solid fa-circle-question mr-1.5"></i>Kuis
+                    </button>
+                    <button onclick="navigateTo('refleksi')" id="nav-refleksi" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i>Refleksi
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('beranda')" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                <i class="fa-solid fa-house w-6"></i>Beranda
+            </button>
+            <button onclick="navigateTo('materi')" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                <i class="fa-solid fa-book-open w-6"></i>Materi
+            </button>
+            <button onclick="navigateTo('perbandingan')" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                <i class="fa-solid fa-scale-balanced w-6"></i>Perbandingan Prompt
+            </button>
+            <button onclick="navigateTo('praktik')" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                <i class="fa-solid fa-pen-to-square w-6"></i>Praktik Interaktif
+            </button>
+            <button onclick="navigateTo('kuis')" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                <i class="fa-solid fa-circle-question w-6"></i>Kuis (10 Soal)
+            </button>
+            <button onclick="navigateTo('refleksi')" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">
+                <i class="fa-solid fa-lightbulb w-6"></i>Refleksi
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- 1. HALAMAN BERANDA -->
+        <section id="page-beranda" class="page-section animate-fade-in">
+            <div class="bg-gradient-to-br from-brandBlue-700 via-brandBlue-800 to-brandBlue-900 rounded-3xl p-8 md:p-12 text-white shadow-xl overflow-hidden relative">
+                <!-- Decorative Elements -->
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-brandOrange-500 rounded-full opacity-20 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-brandBlue-400 rounded-full opacity-20 blur-3xl"></div>
+
+                <div class="relative z-10 grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-white/20">
+                            <span class="w-2 h-2 rounded-full bg-brandOrange-400 animate-pulse"></span>
+                            <span>Bahasa Indonesia &bull; Kelas XI Fase F</span>
+                        </div>
+                        
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                            LABORATORIUM <span class="text-brandOrange-400">PROMPT</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-blue-100 leading-relaxed font-medium">
+                            Mengenal Prompt Efektif dan Tidak Efektif dalam Pembelajaran Karya Ilmiah
+                        </p>
+
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 flex flex-wrap gap-4 items-center">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-brandOrange-500 flex items-center justify-center text-white font-bold">
+                                    IW
+                                </div>
+                                <div>
+                                    <p class="text-xs text-blue-200">Guru Pengampu</p>
+                                    <p class="text-sm font-bold text-white">Irma Watty, S.Pd.</p>
+                                </div>
+                            </div>
+                            <div class="h-8 w-px bg-white/20 hidden sm:block"></div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-school text-brandOrange-400"></i>
+                                <span class="text-sm font-semibold">SMA Negeri 29 Maluku Tengah</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap gap-4">
+                            <button onclick="navigateTo('materi')" class="bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 flex items-center space-x-2">
+                                <span>Mulai Belajar</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="navigateTo('praktik')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center space-x-2">
+                                <i class="fa-solid fa-flask"></i>
+                                <span>Coba Praktik</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 flex justify-center">
+                        <!-- Illustration Card -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 w-full max-w-sm text-center space-y-4">
+                            <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-tr from-brandOrange-400 to-brandOrange-600 flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-robot text-5xl text-white"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">AI Sebagai Mitra Belajar</h3>
+                            <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                                "Kecerdasan Buatan (AI) adalah <strong>alat bantu belajar</strong>, bukan pengganti kemampuan berpikir kritis, kejujuran akademik, dan kreativitas peserta didik."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="navigateTo('materi')" class="cursor-pointer bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brandBlue-300 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandBlue-600 flex items-center justify-center text-xl mb-4 group-hover:bg-brandBlue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 mb-1">Materi Lengkap</h3>
+                    <p class="text-sm text-slate-500">Pelajari konsep, ciri-ciri, dan rumus menyusun prompt yang baik.</p>
+                </div>
+
+                <div onclick="navigateTo('perbandingan')" class="cursor-pointer bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brandOrange-300 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-brandOrange-500 flex items-center justify-center text-xl mb-4 group-hover:bg-brandOrange-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 mb-1">Perbandingan</h3>
+                    <p class="text-sm text-slate-500">Lihat 6 studi kasus karya ilmiah dengan kartu perbandingan visual.</p>
+                </div>
+
+                <div onclick="navigateTo('praktik')" class="cursor-pointer bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brandBlue-300 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandBlue-600 flex items-center justify-center text-xl mb-4 group-hover:bg-brandBlue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 mb-1">Praktik Prompt</h3>
+                    <p class="text-sm text-slate-500">Ubah prompt kurang efektif menjadi prompt efektif secara langsung.</p>
+                </div>
+
+                <div onclick="navigateTo('kuis')" class="cursor-pointer bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brandOrange-300 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-brandOrange-500 flex items-center justify-center text-xl mb-4 group-hover:bg-brandOrange-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 mb-1">Kuis Evaluasi</h3>
+                    <p class="text-sm text-slate-500">Uji pemahamanmu melalui 10 soal pilihan ganda dengan skor otomatis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MENU MATERI -->
+        <section id="page-materi" class="page-section hidden animate-fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandOrange-600 bg-brandOrange-50 px-3 py-1 rounded-full">Modul Pembelajaran</span>
+                <h2 class="font-display text-3xl font-extrabold text-brandBlue-900 mt-2">Memahami Prompt dalam Karya Ilmiah</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Panduan dasar menggunakan teknologi AI secara cerdas, etis, dan terarah untuk mendukung penulisan karya ilmiah.</p>
+            </div>
+
+            <!-- Banner Etika AI -->
+            <div class="bg-brandOrange-50 border-l-4 border-brandOrange-500 p-5 rounded-r-2xl flex items-start space-x-4 shadow-sm">
+                <i class="fa-solid fa-triangle-exclamation text-brandOrange-500 text-2xl mt-0.5"></i>
+                <div>
+                    <h4 class="font-bold text-brandOrange-900 text-sm sm:text-base">Prinsip Penting Penggunaan AI</h4>
+                    <p class="text-sm text-slate-700 mt-1">
+                        AI adalah <strong>asisten berpikir</strong>, bukan pengganti penulis. Jangan pernah meminta AI membuatkan data penelitian fiktif, mengarang kutipan, atau menggantikan seluruh proses berpikirmu. Gunakan AI untuk bertukar ide, memeriksa kebahasaan, dan menyusun kerangka berpikir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pengertian Prompt -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-brandBlue-100 text-brandBlue-700 flex items-center justify-center">
+                            <i class="fa-solid fa-comment-dots text-lg"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brandBlue-900">Apa itu Prompt?</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <strong>Prompt</strong> adalah instruksi, perintah, atau pertanyaan yang diberikan pengguna kepada sistem Kecerdasan Buatan (AI) untuk menghasilkan jawaban atau respons tertentu. Kualitas jawaban AI sangat bergantung pada seberapa jelas dan terstrukturnya prompt yang kita tulis.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-brandOrange-100 text-brandOrange-600 flex items-center justify-center">
+                            <i class="fa-solid fa-bullseye text-lg"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brandBlue-900">Efektif vs Tidak Efektif</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span><strong>Prompt Efektif:</strong> Jelas, spesifik, memberikan konteks yang cukup, serta menyebutkan format jawaban yang diinginkan.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1"></i>
+                            <span><strong>Prompt Tidak Efektif:</strong> Terlalu singkat, umum (ambigu), tidak memiliki konteks, dan membuat AI menebak-nebak maksud pengguna.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ciri-ciri Prompt Efektif -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-xl text-brandBlue-900 mb-6 flex items-center">
+                    <i class="fa-solid fa-star text-brandOrange-500 mr-2"></i>Ciri-Ciri Prompt Efektif
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-brandBlue-50 p-4 rounded-xl border border-brandBlue-100">
+                        <span class="font-display font-bold text-brandBlue-700 text-sm block mb-1">1. Jelas & Spesifik</span>
+                        <p class="text-xs text-slate-600">Tidak bertele-tele dan langsung menyebut topik karya ilmiah yang dibahas.</p>
+                    </div>
+                    <div class="bg-brandBlue-50 p-4 rounded-xl border border-brandBlue-100">
+                        <span class="font-display font-bold text-brandBlue-700 text-sm block mb-1">2. Ada Konteks</span>
+                        <p class="text-xs text-slate-600">Menjelaskan siapa kamu (siswa SMA kelas XI) dan lokasi/lingkungan topik.</p>
+                    </div>
+                    <div class="bg-brandBlue-50 p-4 rounded-xl border border-brandBlue-100">
+                        <span class="font-display font-bold text-brandBlue-700 text-sm block mb-1">3. Format Terarah</span>
+                        <p class="text-xs text-slate-600">Meminta bentuk keluaran yang jelas (tabel, poin-poin, atau paragraf).</p>
+                    </div>
+                    <div class="bg-brandBlue-50 p-4 rounded-xl border border-brandBlue-100">
+                        <span class="font-display font-bold text-brandBlue-700 text-sm block mb-1">4. Ada Batasan</span>
+                        <p class="text-xs text-slate-600">Membatasi ruang lingkup (misal: bahasa baku, jumlah ide, tanpa data fiktif).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Struktur / Unsur Prompt (P-T-K-F) -->
+            <div class="bg-gradient-to-r from-brandBlue-800 to-brandBlue-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+                <h3 class="font-display font-bold text-xl sm:text-2xl mb-2">Rumus Struktur Prompt yang Baik: <span class="text-brandOrange-400">P - T - K - F</span></h3>
+                <p class="text-blue-200 text-sm mb-6">Gunakan 4 unsur ini setiap kali menulis instruksi kepada AI:</p>
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
+                        <div class="w-10 h-10 rounded-full bg-brandOrange-500 font-bold flex items-center justify-center mb-3">P</div>
+                        <h4 class="font-bold text-base mb-1">Peran</h4>
+                        <p class="text-xs text-blue-100">Minta AI bertindak sebagai apa. <br><em>Contoh: "Bertindaklah sebagai guru Bahasa Indonesia..."</em></p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
+                        <div class="w-10 h-10 rounded-full bg-brandOrange-500 font-bold flex items-center justify-center mb-3">T</div>
+                        <h4 class="font-bold text-base mb-1">Tugas</h4>
+                        <p class="text-xs text-blue-100">Instruksi utama yang harus dikerjakan. <br><em>Contoh: "Bantu saya merumuskan 3 pertanyaan penelitian..."</em></p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
+                        <div class="w-10 h-10 rounded-full bg-brandOrange-500 font-bold flex items-center justify-center mb-3">K</div>
+                        <h4 class="font-bold text-base mb-1">Konteks</h4>
+                        <p class="text-xs text-blue-100">Latar belakang atau situasi. <br><em>Contoh: "...tentang pengolahan sampah plastik di lingkungan SMA."</em></p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
+                        <div class="w-10 h-10 rounded-full bg-brandOrange-500 font-bold flex items-center justify-center mb-3">F</div>
+                        <h4 class="font-bold text-base mb-1">Format & Batasan</h4>
+                        <p class="text-xs text-blue-100">Bentuk hasil yang diinginkan. <br><em>Contoh: "Sajikan dalam bentuk poin menggunakan bahasa baku."</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="navigateTo('perbandingan')" class="bg-brandBlue-600 hover:bg-brandBlue-700 text-white font-bold px-6 py-3 rounded-xl shadow transition-all flex items-center space-x-2">
+                    <span>Lanjut ke Perbandingan Prompt</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. MENU PERBANDINGAN PROMPT -->
+        <section id="page-perbandingan" class="page-section hidden animate-fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandBlue-700 bg-brandBlue-50 px-3 py-1 rounded-full">Studi Kasus Karya Ilmiah</span>
+                <h2 class="font-display text-3xl font-extrabold text-brandBlue-900 mt-2">Perbandingan Prompt</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Amati perbedaan antara prompt yang kurang efektif (merah) dan prompt yang efektif (biru/hijau) pada 6 tahap penulisan karya ilmiah.</p>
+            </div>
+
+            <!-- Container Kartu Perbandingan (Diisi via JS) -->
+            <div id="comparison-container" class="space-y-6"></div>
+
+            <div class="flex justify-end">
+                <button onclick="navigateTo('praktik')" class="bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold px-6 py-3 rounded-xl shadow transition-all flex items-center space-x-2">
+                    <span>Lanjut ke Menu Praktik</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. MENU PRAKTIK -->
+        <section id="page-praktik" class="page-section hidden animate-fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandOrange-600 bg-brandOrange-50 px-3 py-1 rounded-full">Latihan Mandiri</span>
+                <h2 class="font-display text-3xl font-extrabold text-brandBlue-900 mt-2">Bengkel Perbaikan Prompt</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Ubahlah prompt yang tidak efektif di bawah ini menjadi prompt yang efektif dengan memperhatikan unsur <strong>Peran, Tugas, Konteks, dan Format</strong>.</p>
+            </div>
+
+            <!-- Case Selector -->
+            <div class="flex flex-wrap justify-center gap-2" id="practice-tabs"></div>
+
+            <!-- Practice Workspace -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-brandBlue-600 uppercase" id="practice-category">Kategori</span>
+                        <h3 class="font-display font-bold text-xl text-slate-800" id="practice-title">Judul Kasus</h3>
+                    </div>
+                </div>
+
+                <!-- Prompt Tidak Efektif -->
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center space-x-2 text-rose-700 font-bold text-sm mb-2">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        <span>Prompt Tidak Efektif (Perbaiki ini!)</span>
+                    </div>
+                    <p id="practice-bad-prompt" class="text-slate-800 font-medium italic text-sm sm:text-base"></p>
+                    <p id="practice-clue" class="text-xs text-rose-600 mt-2"></p>
+                </div>
+
+                <!-- Textarea Jawaban Siswa -->
+                <div class="space-y-2">
+                    <label for="student-prompt-input" class="block text-sm font-bold text-brandBlue-900">
+                        <i class="fa-solid fa-pen-nib mr-1 text-brandOrange-500"></i> Tulis Prompt Efektif Versi Kamu:
+                    </label>
+                    <textarea id="student-prompt-input" rows="4" class="w-full rounded-xl border border-slate-300 focus:border-brandBlue-500 focus:ring-2 focus:ring-brandBlue-200 p-4 text-sm text-slate-800 transition-all" placeholder="Contoh: Bertindaklah sebagai guru Bahasa Indonesia. Bantu saya menyusun..."></textarea>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="evaluatePractice()" class="bg-brandBlue-600 hover:bg-brandBlue-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>Periksa Prompt Saya</span>
+                    </button>
+                    <button onclick="toggleSampleAnswer()" class="bg-brandOrange-50 hover:bg-brandOrange-100 text-brandOrange-700 border border-brandOrange-200 font-semibold px-5 py-2.5 rounded-xl transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Lihat Contoh Prompt Efektif</span>
+                    </button>
+                </div>
+
+                <!-- Area Umpan Balik Otomatis -->
+                <div id="practice-feedback" class="hidden rounded-2xl p-4 sm:p-5 border text-sm space-y-2"></div>
+
+                <!-- Contoh Jawaban Referensi -->
+                <div id="practice-sample" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center space-x-2 text-emerald-700 font-bold text-sm mb-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Contoh Prompt Efektif yang Disarankan:</span>
+                    </div>
+                    <p id="practice-good-example" class="text-slate-800 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MENU KUIS -->
+        <section id="page-kuis" class="page-section hidden animate-fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandBlue-700 bg-brandBlue-50 px-3 py-1 rounded-full">Evaluasi Pemahaman</span>
+                <h2 class="font-display text-3xl font-extrabold text-brandBlue-900 mt-2">Kuis Interaktif (10 Soal)</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Pilih jawaban yang paling tepat. Umpan balik akan langsung muncul setelah kamu menjawab.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <!-- Progress Bar -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex items-center justify-between">
+                    <span class="text-sm font-bold text-brandBlue-900" id="quiz-progress-text">Soal 1 dari 10</span>
+                    <div class="w-48 sm:w-64 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-brandOrange-500 transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <!-- Quiz Card -->
+                <div id="quiz-card" class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 space-y-6">
+                    <h3 id="quiz-question" class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-relaxed"></h3>
+                    
+                    <div id="quiz-options" class="space-y-3"></div>
+
+                    <!-- Feedback Box -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-sm"></div>
+
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden bg-brandBlue-600 hover:bg-brandBlue-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition-all">
+                            Soal Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center space-y-6">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-brandOrange-100 text-brandOrange-500 flex items-center justify-center text-4xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-extrabold text-brandBlue-900">Kuis Selesai!</h3>
+                        <p class="text-slate-600 mt-1">Berikut adalah hasil perolehan skormu:</p>
+                    </div>
+                    <div class="text-5xl font-display font-extrabold text-brandBlue-600" id="final-score">0</div>
+                    <p id="score-message" class="text-sm sm:text-base font-medium text-slate-700 max-w-md mx-auto"></p>
+                    <button onclick="restartQuiz()" class="bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold px-8 py-3 rounded-xl shadow transition-all">
+                        <i class="fa-solid fa-rotate-right mr-2"></i>Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MENU REFLEKSI -->
+        <section id="page-refleksi" class="page-section hidden animate-fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandOrange-600 bg-brandOrange-50 px-3 py-1 rounded-full">Refleksi Diri</span>
+                <h2 class="font-display text-3xl font-extrabold text-brandBlue-900 mt-2">Refleksi Pembelajaran</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Luangkan waktu sejenak untuk merefleksikan pengalaman belajarmu hari ini.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-brandBlue-900 mb-2">
+                            1. Menurut pendapatmu, apa perbedaan terbesar antara menggunakan prompt tidak efektif dan prompt efektif saat belajar karya ilmiah?
+                        </label>
+                        <textarea id="ref-1" rows="3" class="w-full rounded-xl border border-slate-300 focus:border-brandBlue-500 focus:ring-2 focus:ring-brandBlue-200 p-3 text-sm" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-brandBlue-900 mb-2">
+                            2. Mengapa kita tetap harus mengutamakan kemampuan berpikir kritis dan tidak bergantung sepenuhnya pada AI?
+                        </label>
+                        <textarea id="ref-2" rows="3" class="w-full rounded-xl border border-slate-300 focus:border-brandBlue-500 focus:ring-2 focus:ring-brandBlue-200 p-3 text-sm" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-brandBlue-900 mb-2">
+                            3. Pada bagian karya ilmiah mana (judul, latar belakang, rumusan masalah, dll.) kamu merasa paling terbantu oleh prompt efektif? Jelaskan alasannya!
+                        </label>
+                        <textarea id="ref-3" rows="3" class="w-full rounded-xl border border-slate-300 focus:border-brandBlue-500 focus:ring-2 focus:ring-brandBlue-200 p-3 text-sm" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100">
+                    <button onclick="saveReflection()" class="bg-brandBlue-600 hover:bg-brandBlue-700 text-white font-bold px-6 py-3 rounded-xl shadow transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Simpan Refleksi</span>
+                    </button>
+                    <button onclick="copyReflection()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-5 py-3 rounded-xl transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Salin Jawaban</span>
+                    </button>
+                </div>
+
+                <!-- Notifikasi Custom (Tanpa alert()) -->
+                <div id="reflection-toast" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm font-medium flex items-center space-x-2">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                    <span id="reflection-toast-text"></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-500 gap-2">
+            <p>&copy; 2026 <strong>Laboratorium Prompt</strong> &bull; Bahasa Indonesia Kelas XI Fase F</p>
+            <p>Disusun untuk pembelajaran di <strong>SMA Negeri 29 Maluku Tengah</strong></p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. NAVIGASI ANTAR HALAMAN ---
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Tampilkan halaman yang dipilih
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            // Update active state pada navbar desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('nav-' + pageId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('text-slate-600');
+            }
+            // Tutup mobile menu jika terbuka
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 2. DATA PERBANDINGAN PROMPT (6 KATEGORI) ---
+        const comparisons = [
+            {
+                title: "1. Menentukan Judul Karya Ilmiah",
+                icon: "fa-heading",
+                bad: "Buatkan judul karya ilmiah tentang sampah.",
+                badReason: "Terlalu luas, tidak menyebutkan lokasi, objek sampah, maupun jenjang penelitian siswa SMA.",
+                good: "Bertindaklah sebagai guru Bahasa Indonesia. Berikan 3 alternatif judul karya ilmiah yang menarik dan baku tentang pengelolaan sampah plastik di lingkungan kantin SMA untuk siswa kelas XI. Sajikan dalam bentuk poin.",
+                goodReason: "Jelas peran, tugas, konteks (kantin SMA, sampah plastik), dan format keluarannya (3 poin baku)."
+            },
+            {
+                title: "2. Merumuskan Masalah",
+                icon: "fa-circle-question",
+                bad: "Bikin rumusan masalah untuk penelitian saya.",
+                badReason: "AI tidak tahu topik penelitian apa yang sedang dibahas sehingga jawabannya akan mengawang.",
+                good: "Saya siswa kelas XI SMA yang meneliti tentang kebiasaan membaca buku cetak dibandingkan buku digital di perpustakaan sekolah. Buatkan 2 contoh kalimat rumusan masalah dalam bentuk kalimat tanya yang operasional dan sesuai kaidah karya ilmiah.",
+                goodReason: "Konteks topik spesifik, jumlah pertanyaan jelas, dan menekankan bentuk kalimat tanya operasional."
+            },
+            {
+                title: "3. Menyusun Latar Belakang",
+                icon: "fa-align-left",
+                bad: "Tulis latar belakang lengkap tentang kebersihan pantai.",
+                badReason: "Berisiko membuat siswa hanya menyalin mentah dan memicu AI mengarang data fiktif.",
+                good: "Berikan panduan kerangka poin (outline) dari hal umum ke khusus untuk menyusun latar belakang karya ilmiah tentang kesadaran siswa menjaga kebersihan pantai di sekitar tempat tinggal. Jangan berikan data statistik fiktif.",
+                goodReason: "Menggunakan AI untuk menyusun kerangka berpikir (outline) dan memberi batasan tegas tanpa data fiktif."
+            },
+            {
+                title: "4. Menentukan Tujuan Penelitian",
+                icon: "fa-bullseye",
+                bad: "Apa tujuan penelitiannya?",
+                badReason: "Tidak menyertakan rumusan masalah sehingga tujuan tidak akan selaras.",
+                good: "Berikut rumusan masalah saya: 'Bagaimana pemanfaatan sampah organik sekolah menjadi kompos oleh siswa?' Buatkan 1 kalimat tujuan penelitian yang selaras dan menggunakan kata kerja operasional (seperti mendeskripsikan atau mengetahui).",
+                goodReason: "Menyertakan rumusan masalah sebagai konteks agar tujuan penelitian benar-benar sinkron."
+            },
+            {
+                title: "5. Menyusun Kerangka Karya Ilmiah",
+                icon: "fa-list-tree",
+                bad: "Buatkan kerangka karya ilmiah.",
+                badReason: "Tidak menyebutkan topik maupun sistematika yang diajarkan di sekolah.",
+                good: "Susunkan kerangka (daftar isi) karya ilmiah sederhana untuk tingkat SMA dengan topik 'Pemanfaatan Media Digital dalam Belajar Mandiri'. Gunakan sistematika: Pendahuluan, Tinjauan Pustaka, Metode Pengamatan, Pembahasan, dan Penutup.",
+                goodReason: "Menyebutkan topik dan sistematika bab yang jelas sehingga hasil relevan untuk tugas sekolah."
+            },
+            {
+                title: "6. Menjelaskan Kaidah Kebahasaan Karya Ilmiah",
+                icon: "fa-spell-check",
+                bad: "Cek kalimat saya ini bagus tidak?",
+                badReason: "Tidak menyertakan kalimat yang ingin dicek dan tidak jelas aspek kebahasaan apa yang diminta.",
+                good: "Periksa kalimat berikut agar sesuai dengan kaidah kebahasaan karya ilmiah (baku, efektif, dan denotatif): 'Siswa-siswa pada nggak suka baca buku karena membosankan banget.' Jelaskan perbaikannya.",
+                goodReason: "Menyertakan teks sumber, kriteria perbaikan (baku, efektif, denotatif), serta meminta penjelasan."
+            }
+        ];
+
+        function renderComparisons() {
+            const container = document.getElementById('comparison-container');
+            container.innerHTML = comparisons.map(item => `
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-brandBlue-600 text-white flex items-center justify-center text-sm">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-brandBlue-900">${item.title}</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                        <!-- Tidak Efektif -->
+                        <div class="p-6 bg-rose-50/40 space-y-3">
+                            <div class="inline-flex items-center space-x-1.5 bg-rose-100 text-rose-700 px-3 py-1 rounded-full text-xs font-bold">
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>Prompt Tidak Efektif</span>
+                            </div>
+                            <p class="bg-white p-4 rounded-xl border border-rose-200 text-slate-800 text-sm italic font-medium">"${item.bad}"</p>
+                            <p class="text-xs text-slate-600"><strong class="text-rose-700">Alasan:</strong> ${item.badReason}</p>
+                        </div>
+                        <!-- Efektif -->
+                        <div class="p-6 bg-emerald-50/40 space-y-3">
+                            <div class="inline-flex items-center space-x-1.5 bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Prompt Efektif</span>
+                            </div>
+                            <p class="bg-white p-4 rounded-xl border border-emerald-200 text-slate-800 text-sm font-medium leading-relaxed">"${item.good}"</p>
+                            <p class="text-xs text-slate-600"><strong class="text-emerald-700">Keunggulan:</strong> ${item.goodReason}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 3. DATA & LOGIKA PRAKTIK ---
+        const practiceCases = [
+            {
+                id: 0,
+                category: "Kasus 1: Judul",
+                title: "Menentukan Judul Karya Ilmiah",
+                bad: "Bikin judul tentang plastik di sekolah.",
+                clue: "Petunjuk: Tambahkan peran (guru), konteks (siswa SMA/kantin sekolah), dan jumlah/format yang diinginkan.",
+                sample: "Bertindaklah sebagai guru Bahasa Indonesia. Berikan 3 ide judul karya ilmiah yang efektif dan baku tentang upaya pengurangan sampah plastik sekali pakai di kantin SMA Negeri 29 Maluku Tengah. Sajikan dalam bentuk daftar poin."
+            },
+            {
+                id: 1,
+                category: "Kasus 2: Kebahasaan",
+                title: "Memperbaiki Kalimat Efektif",
+                bad: "Perbaiki kalimat ini biar formal: Banyak siswa yang telat datang ke sekolah gara-gara bangun kesiangan.",
+                clue: "Petunjuk: Sebutkan kriteria kebahasaan karya ilmiah (kata baku, kalimat efektif, makna denotatif) dan minta alasan perubahannya.",
+                sample: "Ubah kalimat berikut menjadi kalimat karya ilmiah yang baku, efektif, dan bermakna denotatif: 'Banyak siswa yang telat datang ke sekolah gara-gara bangun kesiangan.' Jelaskan kata tidak baku yang diperbaiki."
+            },
+            {
+                id: 2,
+                category: "Kasus 3: Latar Belakang",
+                title: "Menyusun Kerangka Latar Belakang",
+                bad: "Tolong buatkan latar belakang tentang literasi siswa.",
+                clue: "Petunjuk: Minta kerangka (outline) saja agar kamu tetap menulis sendiri, dan tambahkan batasan untuk tidak membuat data fiktif.",
+                sample: "Bantu saya menyusun kerangka (poin-poin) latar belakang karya ilmiah tentang rendahnya minat baca siswa SMA di perpustakaan sekolah, mulai dari konteks umum hingga khusus. Jangan sertakan data penelitian fiktif."
+            }
+        ];
+
+        let currentPracticeIndex = 0;
+
+        function renderPracticeTabs() {
+            const tabs = document.getElementById('practice-tabs');
+            tabs.innerHTML = practiceCases.map((c, idx) => `
+                <button onclick="selectPracticeCase(${idx})" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${idx === currentPracticeIndex ? 'bg-brandOrange-500 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                    ${c.category}
+                </button>
+            `).join('');
+        }
+
+        function selectPracticeCase(idx) {
+            currentPracticeIndex = idx;
+            const c = practiceCases[idx];
+            document.getElementById('practice-category').textContent = c.category;
+            document.getElementById('practice-title').textContent = c.title;
+            document.getElementById('practice-bad-prompt').textContent = `"${c.bad}"`;
+            document.getElementById('practice-clue').textContent = c.clue;
+            document.getElementById('practice-good-example').textContent = `"${c.sample}"`;
+            
+            document.getElementById('student-prompt-input').value = '';
+            document.getElementById('practice-feedback').classList.add('hidden');
+            document.getElementById('practice-sample').classList.add('hidden');
+            renderPracticeTabs();
+        }
+
+        function evaluatePractice() {
+            const text = document.getElementById('student-prompt-input').value.trim();
+            const feedbackBox = document.getElementById('practice-feedback');
+            feedbackBox.classList.remove('hidden', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'bg-amber-50', 'border-amber-200', 'text-amber-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+
+            if (text.length < 25) {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-circle-exclamation mr-1"></i> Prompt masih terlalu singkat.</strong> Coba kembangkan lagi dengan menambahkan konteks topik, tugas yang jelas, dan format jawaban yang diinginkan.`;
+                return;
+            }
+
+            const lower = text.toLowerCase();
+            let checks = [];
+            if (lower.includes('bertindak') || lower.includes('sebagai') || lower.includes('guru')) checks.push('Peran');
+            if (lower.includes('sma') || lower.includes('siswa') || lower.includes('sekolah') || lower.includes('karya ilmiah')) checks.push('Konteks');
+            if (lower.includes('poin') || lower.includes('kalimat') || lower.includes('baku') || lower.includes('daftar') || lower.includes('tabel') || lower.includes('kerangka')) checks.push('Format/Batasan');
+
+            if (checks.length >= 2) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Hebat! Prompt kamu sudah sangat terarah.</strong> Unsur yang terdeteksi: <strong>${checks.join(', ')}</strong>. Bandingkan dengan contoh referensi jika ingin menyempurnakannya lagi.`;
+            } else {
+                feedbackBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-lightbulb mr-1"></i> Sudah cukup baik!</strong> Namun kamu bisa menambahkan unsur lain seperti <em>Peran AI</em>, <em>konteks siswa SMA</em>, atau <em>format keluaran</em> (poin/tabel/bahasa baku) agar hasilnya lebih maksimal.`;
+            }
+        }
+
+        function toggleSampleAnswer() {
+            const sample = document.getElementById('practice-sample');
+            sample.classList.toggle('hidden');
+        }
+
+        // --- 4. DATA & LOGIKA KUIS (10 SOAL) ---
+        const quizData = [
+            {
+                q: "Apa yang dimaksud dengan 'prompt' dalam penggunaan teknologi Kecerdasan Buatan (AI)?",
+                options: [
+                    "Perangkat keras yang digunakan untuk menjalankan komputer",
+                    "Instruksi, perintah, atau pertanyaan yang diberikan pengguna kepada AI",
+                    "Aplikasi khusus untuk membuat grafik secara otomatis",
+                    "Aturan hukum yang melarang penggunaan internet di sekolah"
+                ],
+                correct: 1,
+                feedback: "Prompt adalah instruksi atau pertanyaan yang kita ketikkan kepada AI agar AI memberikan respons sesuai kebutuhan."
+            },
+            {
+                q: "Manakah di bawah ini yang merupakan contoh prompt TIDAK efektif?",
+                options: [
+                    "Berikan 3 ide judul karya ilmiah tentang pengelolaan sampah di kantin sekolah dalam bentuk poin.",
+                    "Jelaskan perbedaan kalimat efektif dan tidak efektif disertai contohnya.",
+                    "Buatkan karya ilmiah.",
+                    "Ubah kalimat tidak baku ini menjadi kalimat baku sesuai kaidah karya ilmiah."
+                ],
+                correct: 2,
+                feedback: "'Buatkan karya ilmiah' terlalu umum, tidak memiliki topik, konteks, maupun batasan sehingga tidak efektif."
+            },
+            {
+                q: "Rumus sederhana untuk menyusun prompt yang baik dan terstruktur adalah P-T-K-F. Apakah kepanjangan dari P-T-K-F?",
+                options: [
+                    "Pesan, Tulisan, Kalimat, Foto",
+                    "Peran, Tugas, Konteks, Format",
+                    "Pembukaan, Teks, Kesimpulan, Fakta",
+                    "Paragraf, Tujuan, Kaidah, Fungsi"
+                ],
+                correct: 1,
+                feedback: "Unsur prompt yang efektif terdiri atas Peran, Tugas, Konteks, dan Format/Batasan."
+            },
+            {
+                q: "Mengapa kita perlu menyertakan 'Konteks' dalam prompt karya ilmiah?",
+                options: [
+                    "Agar AI mengetahui situasi, topik spesifik, dan jenjang pendidikan kita",
+                    "Supaya prompt terlihat panjang dan rumit",
+                    "Agar AI tidak membutuhkan koneksi internet",
+                    "Supaya AI menggantikan seluruh tugas guru di kelas"
+                ],
+                correct: 0,
+                feedback: "Konteks membantu AI memahami ruang lingkup dan tingkat kesulitan jawaban yang tepat bagi siswa SMA."
+            },
+            {
+                q: "Sikap yang paling tepat dalam menggunakan AI untuk menyusun latar belakang karya ilmiah adalah...",
+                options: [
+                    "Meminta AI mengarang data statistik agar terlihat meyakinkan",
+                    "Menyalin seluruh hasil AI tanpa membaca ulang",
+                    "Meminta kerangka poin (outline) dan tetap mencari fakta serta menulis dengan pemikiran sendiri",
+                    "Melarang diri sendiri mencari referensi dari buku"
+                ],
+                correct: 2,
+                feedback: "AI sebaiknya digunakan sebagai mitra menyusun kerangka berpikir, bukan untuk membuat data fiktif atau plagiarisme."
+            },
+            {
+                q: "Perhatikan kalimat prompt: 'Bertindaklah sebagai guru Bahasa Indonesia.' Bagian ini merupakan unsur...",
+                options: ["Konteks", "Format", "Tugas", "Peran"],
+                correct: 3,
+                feedback: "Meminta AI menjadi 'guru Bahasa Indonesia' merupakan pemberian Peran (Persona) agar gaya bahasanya sesuai."
+            },
+            {
+                q: "Berikut ini yang BUKAN ciri-ciri prompt efektif adalah...",
+                options: [
+                    "Jelas dan spesifik",
+                    "Menyertakan format keluaran yang diinginkan",
+                    "Ambigu dan bermakna ganda",
+                    "Memiliki batasan ruang lingkup"
+                ],
+                correct: 2,
+                feedback: "Prompt yang ambigu akan membingungkan AI sehingga jawabannya menjadi tidak relevan."
+            },
+            {
+                q: "Jika kamu ingin AI memeriksa kaidah kebahasaan sebuah paragraf karya ilmiah, unsur penting apa yang wajib kamu sertakan dalam prompt?",
+                options: [
+                    "Nama sekolah lain",
+                    "Teks paragraf yang akan diperiksa serta kriteria kebahasaan yang diinginkan",
+                    "Jumlah halaman buku perpustakaan",
+                    "Daftar nilai rapor semester lalu"
+                ],
+                correct: 1,
+                feedback: "AI memerlukan teks paragraf sumber dan kriteria (misalnya: kata baku, kalimat efektif, makna denotatif)."
+            },
+            {
+                q: "Manakah prompt terbaik untuk merumuskan tujuan penelitian?",
+                options: [
+                    "Bikin tujuan penelitian sekarang.",
+                    "Apa saja tujuan orang meneliti?",
+                    "Berdasarkan rumusan masalah 'Bagaimana pengaruh jadwal belajar terhadap disiplin siswa?', buatkan 1 kalimat tujuan penelitian yang selaras.",
+                    "Tujuan penelitian harus panjang dan bagus."
+                ],
+                correct: 2,
+                feedback: "Tujuan penelitian harus selaras dengan rumusan masalah, sehingga menyertakan rumusan masalah dalam prompt sangatlah tepat."
+            },
+            {
+                q: "Pernyataan manakah yang paling sesuai dengan etika belajar menggunakan AI bagi siswa SMA?",
+                options: [
+                    "AI adalah pengganti kemampuan berpikir kritis manusia",
+                    "AI adalah alat bantu belajar untuk merangsang ide, namun keputusan akhir ada pada pemikiran kritis siswa",
+                    "Semua jawaban dari AI pasti 100% benar tanpa perlu diverifikasi",
+                    "Siswa tidak perlu lagi memahami kaidah Bahasa Indonesia jika sudah ada AI"
+                ],
+                correct: 1,
+                feedback: "Tepat sekali! AI hanyalah alat bantu belajar, bukan pengganti kemampuan berpikir kritis dan kreativitasmu."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestionIdx];
+            document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuestionIdx + 1} dari ${quizData.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-${idx}" class="quiz-opt w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-brandBlue-400 hover:bg-brandBlue-50 transition-all text-sm sm:text-base font-medium text-slate-700 flex items-center space-x-3">
+                    <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (answered) return;
+            answered = true;
+            const q = quizData[currentQuestionIdx];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+
+            // Nonaktifkan semua tombol
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.classList.remove('hover:border-brandBlue-400', 'hover:bg-brandBlue-50');
+                btn.disabled = true;
+            });
+
+            if (selectedIdx === q.correct) {
+                score += 10;
+                document.getElementById(`opt-${selectedIdx}`).classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                feedbackBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Jawaban Benar!</strong> ${q.feedback}`;
+            } else {
+                document.getElementById(`opt-${selectedIdx}`).classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+                document.getElementById(`opt-${q.correct}`).classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                feedbackBox.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark mr-1"></i> Kurang Tepat.</strong> ${q.feedback}`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentQuestionIdx < quizData.length - 1 ? 'Soal Berikutnya →' : 'Lihat Skor Akhir 🏆';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-card').classList.add('hidden');
+            const resultCard = document.getElementById('quiz-result');
+            resultCard.classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score} / 100`;
+
+            const msg = document.getElementById('score-message');
+            if (score >= 80) {
+                msg.textContent = "Luar biasa! Kamu sudah sangat memahami cara menyusun prompt yang efektif dan etis dalam pembelajaran karya ilmiah.";
+            } else if (score >= 60) {
+                msg.textContent = "Bagus! Pemahamanmu sudah cukup baik. Coba pelajari kembali bagian perbandingan prompt untuk hasil yang lebih sempurna.";
+            } else {
+                msg.textContent = "Tetap semangat! Silakan baca ulang modul materi dan coba ulangi kuis ini untuk meningkatkan pemahamanmu.";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-card').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // --- 5. REFLEKSI ---
+        function showToast(message) {
+            const toast = document.getElementById('reflection-toast');
+            document.getElementById('reflection-toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function saveReflection() {
+            const r1 = document.getElementById('ref-1').value.trim();
+            const r2 = document.getElementById('ref-2').value.trim();
+            const r3 = document.getElementById('ref-3').value.trim();
+            if (!r1 && !r2 && !r3) {
+                showToast("Silakan isi minimal satu pertanyaan refleksi terlebih dahulu.");
+                return;
+            }
+            localStorage.setItem('lab_prompt_ref1', r1);
+            localStorage.setItem('lab_prompt_ref2', r2);
+            localStorage.setItem('lab_prompt_ref3', r3);
+            showToast("Refleksi kamu berhasil disimpan di perangkat ini!");
+        }
+
+        function copyReflection() {
+            const text = `Refleksi Pembelajaran - Laboratorium Prompt\n\n1. Perbedaan prompt efektif & tidak efektif:\n${document.getElementById('ref-1').value}\n\n2. Pentingnya berpikir kritis:\n${document.getElementById('ref-2').value}\n\n3. Bagian karya ilmiah yang paling terbantu:\n${document.getElementById('ref-3').value}`;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Jawaban refleksi berhasil disalin ke papan klip!");
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            navigateTo('beranda');
+            renderComparisons();
+            selectPracticeCase(0);
+            loadQuestion();
+
+            // Muat refleksi tersimpan jika ada
+            if (localStorage.getItem('lab_prompt_ref1')) document.getElementById('ref-1').value = localStorage.getItem('lab_prompt_ref1');
+            if (localStorage.getItem('lab_prompt_ref2')) document.getElementById('ref-2').value = localStorage.getItem('lab_prompt_ref2');
+            if (localStorage.getItem('lab_prompt_ref3')) document.getElementById('ref-3').value = localStorage.getItem('lab_prompt_ref3');
+        };
+    </script>
+</body>
+</html>
